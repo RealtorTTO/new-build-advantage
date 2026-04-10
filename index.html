@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The New Build Advantage™ | Realty ONE Group Results</title>
+  <meta name="description" content="Compare new construction vs resale homes and evaluate build quality side-by-side. A tool by Realty ONE Group Results.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <svg class="logo-icon" viewBox="0 0 40 40" width="40" height="40" aria-label="New Build Advantage">
+          <rect x="2" y="2" width="36" height="36" rx="2" fill="none" stroke="#C5A95E" stroke-width="2.5"/>
+          <path d="M10 30 L20 10 L30 30" fill="none" stroke="#C5A95E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="14" y1="23" x2="26" y2="23" stroke="#C5A95E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">THE NEW BUILD ADVANTAGE</span>
+          <span class="logo-sub">REALTY <span class="gold">ONE</span> GROUP RESULTS</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tab Navigation -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="vsResale" id="tab-vsResale">
+        <span class="tab-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        New Build vs. Resale
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="showdown" id="tab-showdown">
+        <span class="tab-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        Build Quality Showdown
+      </button>
+    </nav>
+
+    <!-- TAB 1: New Build vs Resale -->
+    <section class="tab-content active" id="panel-vsResale" role="tabpanel" aria-labelledby="tab-vsResale">
+      <div class="tab-intro">
+        <h1>New Construction vs. Resale Comparison</h1>
+        <p>Enter the details for both homes below. The calculator will show your buyer exactly why new construction wins on total cost.</p>
+      </div>
+
+      <form id="vsResaleForm" class="calc-form">
+        <!-- Agent Branding Section -->
+        <fieldset class="form-section agent-section">
+          <legend><span class="section-num">1</span> Agent &amp; Report Branding</legend>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="agentName">Agent Name</label>
+              <input type="text" id="agentName" placeholder="Your full name">
+            </div>
+            <div class="field">
+              <label for="agentPhone">Phone</label>
+              <input type="tel" id="agentPhone" placeholder="336-555-1234">
+            </div>
+            <div class="field">
+              <label for="agentEmail">Email</label>
+              <input type="email" id="agentEmail" placeholder="you@rogresults.com">
+            </div>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="builderCommunity">Builder Community Name</label>
+              <input type="text" id="builderCommunity" placeholder="e.g. Westfield Village by Smith Homes">
+            </div>
+            <div class="field">
+              <label for="buyerNote">Personal Note to Buyer <span class="optional">(optional)</span></label>
+              <input type="text" id="buyerNote" placeholder="e.g. Let's find your perfect home!">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- New Construction Section -->
+        <fieldset class="form-section new-section">
+          <legend><span class="section-num">2</span> The New Construction Home</legend>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="newPrice">Purchase Price ($)</label>
+              <input type="number" id="newPrice" placeholder="389000" required>
+            </div>
+            <div class="field">
+              <label for="newSqft">Square Footage</label>
+              <input type="number" id="newSqft" placeholder="2400">
+            </div>
+            <div class="field">
+              <label for="newCommunityName">Community / Builder</label>
+              <input type="text" id="newCommunityName" placeholder="Westfield Village">
+            </div>
+          </div>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="rateBuydownType">Rate Buydown Offered</label>
+              <select id="rateBuydownType">
+                <option value="none">None</option>
+                <option value="1-0">1/0 Buydown</option>
+                <option value="2-1" selected>2/1 Buydown</option>
+                <option value="3-2-1">3/2/1 Buydown</option>
+                <option value="permanent">Permanent Rate Buydown</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="permanentBuydownPts">Buydown Points <span class="optional">(if permanent)</span></label>
+              <input type="number" id="permanentBuydownPts" step="0.25" placeholder="1.0" value="1">
+            </div>
+            <div class="field">
+              <label for="closingCostCredit">Closing Cost Credit ($)</label>
+              <input type="number" id="closingCostCredit" placeholder="8000" value="0">
+            </div>
+          </div>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="upgradeValue">Upgrade Package Value ($)</label>
+              <input type="number" id="upgradeValue" placeholder="15000" value="0">
+            </div>
+            <div class="field">
+              <label for="lotWaiver">Lot Premium Waiver ($)</label>
+              <input type="number" id="lotWaiver" placeholder="5000" value="0">
+            </div>
+            <div class="field">
+              <label for="newHOA">Monthly HOA ($)</label>
+              <input type="number" id="newHOA" placeholder="150" value="0">
+            </div>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="newTaxes">Annual Property Taxes ($)</label>
+              <input type="number" id="newTaxes" placeholder="4200">
+            </div>
+            <div class="field">
+              <label for="warrantyType">Builder Warranty</label>
+              <select id="warrantyType">
+                <option value="standard" selected>Standard (1yr/2yr/10yr)</option>
+                <option value="enhanced">Enhanced (2yr/5yr/10yr)</option>
+                <option value="limited">Limited (1yr only)</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Resale Section -->
+        <fieldset class="form-section resale-section">
+          <legend><span class="section-num">3</span> The Comparable Resale Home</legend>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="resalePrice">Purchase Price ($)</label>
+              <input type="number" id="resalePrice" placeholder="359000" required>
+            </div>
+            <div class="field">
+              <label for="resaleSqft">Square Footage</label>
+              <input type="number" id="resaleSqft" placeholder="2200">
+            </div>
+            <div class="field">
+              <label for="resaleYear">Year Built</label>
+              <input type="number" id="resaleYear" placeholder="2005" required>
+            </div>
+          </div>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="resaleRepairs">Est. Repairs Year 1 ($)</label>
+              <input type="number" id="resaleRepairs" placeholder="5000" value="0">
+            </div>
+            <div class="field">
+              <label for="resaleHOA">Monthly HOA ($)</label>
+              <input type="number" id="resaleHOA" placeholder="150" value="0">
+            </div>
+            <div class="field">
+              <label for="resaleTaxes">Annual Property Taxes ($)</label>
+              <input type="number" id="resaleTaxes" placeholder="3800">
+            </div>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="roofAge">Roof Age</label>
+              <select id="roofAge">
+                <option value="new">New (0-5 years)</option>
+                <option value="mid" selected>5-15 years</option>
+                <option value="old">15-25 years</option>
+                <option value="critical">25+ years</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hvacAge">HVAC Age</label>
+              <select id="hvacAge">
+                <option value="new">New (0-5 years)</option>
+                <option value="mid" selected>5-10 years</option>
+                <option value="old">10-18 years</option>
+                <option value="critical">18+ years</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Buyer Profile -->
+        <fieldset class="form-section buyer-section">
+          <legend><span class="section-num">4</span> Buyer Profile</legend>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="loanType">Loan Type</label>
+              <select id="loanType">
+                <option value="conventional" selected>Conventional</option>
+                <option value="fha">FHA</option>
+                <option value="va">VA</option>
+                <option value="usda">USDA</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="downPayment">Down Payment (%)</label>
+              <input type="number" id="downPayment" value="10" min="0" max="100" step="0.5">
+            </div>
+            <div class="field">
+              <label for="marketRate">Current Market Rate (%)</label>
+              <input type="number" id="marketRate" value="6.75" step="0.125">
+            </div>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label for="buyerType">Buyer Type</label>
+              <select id="buyerType">
+                <option value="first-time">First-Time Buyer</option>
+                <option value="move-up" selected>Move-Up Buyer</option>
+                <option value="relocation">Relocation Buyer</option>
+                <option value="downsizer">Downsizer</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comparisonYears">Comparison Period</label>
+              <select id="comparisonYears">
+                <option value="3">3 Years</option>
+                <option value="5" selected>5 Years</option>
+                <option value="7">7 Years</option>
+                <option value="10">10 Years</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="calcVsResale">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Calculate the Advantage
+          </button>
+          <button type="reset" class="btn-secondary">Clear All</button>
+        </div>
+      </form>
+
+      <!-- Results for Tab 1 -->
+      <div id="vsResaleResults" class="results-panel" style="display:none;">
+        <div class="results-header">
+          <h2>The New Build Advantage</h2>
+          <p id="resultsSubhead"></p>
+        </div>
+        <div class="hero-numbers">
+          <div class="hero-card">
+            <span class="hero-label">Monthly Payment Savings (Year 1)</span>
+            <span class="hero-value" id="heroMonthlySavings">$0</span>
+          </div>
+          <div class="hero-card accent">
+            <span class="hero-label">True Cost Difference</span>
+            <span class="hero-value" id="heroTrueCost">$0</span>
+            <span class="hero-sub" id="heroTrueCostPeriod">Over 5 Years</span>
+          </div>
+          <div class="hero-card">
+            <span class="hero-label">Total Incentive Value</span>
+            <span class="hero-value" id="heroIncentiveValue">$0</span>
+          </div>
+        </div>
+
+        <!-- Side by Side Table -->
+        <div class="comparison-table-wrap">
+          <table class="comparison-table" id="comparisonTable">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="col-new">New Construction</th>
+                <th class="col-resale">Resale Home</th>
+                <th class="col-diff">Difference</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Hidden Costs -->
+        <div class="hidden-costs-section" id="hiddenCostsSection">
+          <h3>Hidden Cost Deep Dive</h3>
+          <p class="section-desc">Estimated costs a buyer absorbs in a resale home that don't exist in new construction.</p>
+          <div id="hiddenCostsGrid" class="hidden-costs-grid"></div>
+        </div>
+
+        <!-- Incentive Stack -->
+        <div class="incentive-section" id="incentiveSection">
+          <h3>Builder Incentive Stack</h3>
+          <div id="incentiveList" class="incentive-list"></div>
+          <div class="incentive-total">
+            <span>Total Incentive Value</span>
+            <span id="incentiveTotalValue">$0</span>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button class="btn-primary" id="downloadPdfTab1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PDF Report
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Build Quality Showdown -->
+    <section class="tab-content" id="panel-showdown" role="tabpanel" aria-labelledby="tab-showdown">
+      <div class="tab-intro">
+        <h1>Build Quality Showdown</h1>
+        <p>Compare two new construction homes side by side. Score each feature to reveal which home delivers the best value per dollar — and where the cheaper home may actually cost more in the long run.</p>
+      </div>
+
+      <form id="showdownForm" class="calc-form">
+        <!-- Agent Branding (Shared) -->
+        <fieldset class="form-section agent-section">
+          <legend><span class="section-num">1</span> Agent &amp; Report Branding</legend>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="sd_agentName">Agent Name</label>
+              <input type="text" id="sd_agentName" placeholder="Your full name">
+            </div>
+            <div class="field">
+              <label for="sd_agentPhone">Phone</label>
+              <input type="tel" id="sd_agentPhone" placeholder="336-555-1234">
+            </div>
+            <div class="field">
+              <label for="sd_agentEmail">Email</label>
+              <input type="email" id="sd_agentEmail" placeholder="you@rogresults.com">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Home A -->
+        <fieldset class="form-section home-a-section">
+          <legend><span class="section-num">2</span> Home A</legend>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="homeAName">Community / Builder</label>
+              <input type="text" id="homeAName" placeholder="e.g. Oakwood by ABC Homes" required>
+            </div>
+            <div class="field">
+              <label for="homeAPrice">Purchase Price ($)</label>
+              <input type="number" id="homeAPrice" placeholder="350000" required>
+            </div>
+            <div class="field">
+              <label for="homeASqft">Square Footage</label>
+              <input type="number" id="homeASqft" placeholder="2200">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Home B -->
+        <fieldset class="form-section home-b-section">
+          <legend><span class="section-num">3</span> Home B</legend>
+          <div class="form-grid cols-3">
+            <div class="field">
+              <label for="homeBName">Community / Builder</label>
+              <input type="text" id="homeBName" placeholder="e.g. Maple Ridge by XYZ Builders" required>
+            </div>
+            <div class="field">
+              <label for="homeBPrice">Purchase Price ($)</label>
+              <input type="number" id="homeBPrice" placeholder="389000" required>
+            </div>
+            <div class="field">
+              <label for="homeBSqft">Square Footage</label>
+              <input type="number" id="homeBSqft" placeholder="2400">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Scoring Categories -->
+        <fieldset class="form-section scoring-section">
+          <legend><span class="section-num">4</span> Feature Scoring</legend>
+          <p class="scoring-instructions">Rate each feature for both homes: <strong>1</strong> = Builder-grade / minimum, <strong>2</strong> = Mid-tier / above average, <strong>3</strong> = Premium / best in class. Leave at 0 to skip.</p>
+
+          <div id="scoringCategories"></div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="calcShowdown">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            Run the Showdown
+          </button>
+          <button type="reset" class="btn-secondary">Clear All</button>
+        </div>
+      </form>
+
+      <!-- Results for Tab 2 -->
+      <div id="showdownResults" class="results-panel" style="display:none;">
+        <div class="results-header">
+          <h2>Build Quality Showdown Results</h2>
+          <p id="sdResultsSubhead"></p>
+        </div>
+
+        <div class="hero-numbers">
+          <div class="hero-card">
+            <span class="hero-label" id="heroHomeALabel">Home A</span>
+            <span class="hero-value" id="heroHomeAScore">0/100</span>
+            <span class="hero-sub" id="heroHomeAPPQP">$0 per quality point</span>
+          </div>
+          <div class="hero-card accent">
+            <span class="hero-label">Winner</span>
+            <span class="hero-value" id="heroWinner">—</span>
+            <span class="hero-sub" id="heroWinnerSub">Better value per dollar</span>
+          </div>
+          <div class="hero-card">
+            <span class="hero-label" id="heroHomeBLabel">Home B</span>
+            <span class="hero-value" id="heroHomeBScore">0/100</span>
+            <span class="hero-sub" id="heroHomeBPPQP">$0 per quality point</span>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="showdown-breakdown" id="showdownBreakdown"></div>
+
+        <!-- 10-Year Projection -->
+        <div class="projection-section" id="projectionSection">
+          <h3>10-Year Cost Projection</h3>
+          <p class="section-desc">Estimated cost differences based on build quality selections over the next decade.</p>
+          <div id="projectionGrid" class="projection-grid"></div>
+          <div class="projection-total">
+            <span>Projected 10-Year Savings</span>
+            <span id="projectionSavings">$0</span>
+          </div>
+          <p class="breakeven-text" id="breakevenText"></p>
+        </div>
+
+        <div class="results-actions">
+          <button class="btn-primary" id="downloadPdfTab2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PDF Report
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>The New Build Advantage™ &copy; 2026 Realty <span class="gold">ONE</span> Group Results</p>
+    <p class="footer-disclaimer">This tool provides estimates for educational purposes only. All calculations are based on inputs provided and industry averages. Consult a licensed professional for specific financial advice.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
