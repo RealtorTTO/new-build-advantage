@@ -23,6 +23,46 @@ const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
 const fmtSigned = n => (n >= 0 ? '+' : '') + fmt(n);
 const pct = n => n.toFixed(1) + '%';
 
+// Robust PDF save that works in iframes and all browsers
+function savePDF(doc, filename) {
+  try {
+    // Try opening in new tab first (most reliable in iframes)
+    const pdfBlob = doc.output('blob');
+    const blobUrl = URL.createObjectURL(pdfBlob);
+    const newWin = window.open(blobUrl, '_blank');
+    if (newWin) {
+      // Also trigger download
+      setTimeout(() => {
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }, 500);
+      return;
+    }
+  } catch(e) { /* fall through */ }
+  // Fallback: standard anchor download
+  try {
+    const pdfBlob = doc.output('blob');
+    const blobUrl = URL.createObjectURL(pdfBlob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(blobUrl);
+    }, 1000);
+  } catch(e2) {
+    // Last resort: jsPDF built-in save
+    doc.save(filename);
+  }
+}
+
 function calcMonthlyPayment(principal, annualRate, years = 30) {
   if (principal <= 0 || annualRate <= 0) return 0;
   const r = annualRate / 100 / 12;
@@ -887,7 +927,7 @@ function generateTab1PDF() {
   }
 
   const filename = 'New-Build-Advantage_' + (d.community || 'Report').replace(/\s+/g, '-') + '.pdf';
-  doc.save(filename);
+  savePDF(doc, filename);
 }
 
 function generateTab2PDF() {
@@ -1108,7 +1148,7 @@ function generateTab2PDF() {
   }
 
   const filename = 'Build-Quality-Showdown_' + (d.homeAName + '-vs-' + d.homeBName).replace(/\s+/g, '-') + '.pdf';
-  doc.save(filename);
+  savePDF(doc, filename);
 }
 
 // ===== FORM RESET HANDLERS =====
